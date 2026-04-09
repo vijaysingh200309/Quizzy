@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Quiz AI - Active Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container quiz-container">
+        <header class="quiz-header">
+            <h2>Your AI Generated Quiz</h2>
+            <div class="progress-indicator">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </header>
+
+        <form action="{{ url_for('submit') }}" method="POST" id="quizForm">
+            {% for q in quiz %}
+            {% set outer_index = loop.index0 %}
+            <div class="card question-card">
+                <span class="question-number">Question {{ loop.index }} of {{ loop.length }}</span>
+                <h3 class="question-text">{{ q.question }}</h3>
+                <div class="options">
+                    {% for opt in q.options %}
+                    <label class="option-label">
+                        <input type="radio" name="question_{{ outer_index }}" value="{{ opt }}" required>
+                        <span class="option-text">{{ opt }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            <div class="submit-wrapper">
+                <button type="submit" class="btn-primary" id="submitQuizBtn">Submit Answers</button>
+            </div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
